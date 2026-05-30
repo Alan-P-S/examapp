@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import cron from "node-cron";
 import cors from "cors";
 import questionRoutes from "./routes/question.route.js";
 
@@ -43,6 +44,25 @@ app.get("/", (req, res) => {
 Start Server
 */
 const startServer = async () => {
+    // Run every 5 minutes
+    cron.schedule("*/5 * * * *", async () => {
+      try {
+        const response = await fetch(
+          "https://examapp-vsch.onrender.com"
+        );
+
+        console.log(
+          `🏓 Self Ping Success: ${new Date().toISOString()} Status: ${response.status}`
+        );
+      } catch (error) {
+        console.error(
+          "❌ Self Ping Failed:",
+          error.message
+        );
+      }
+    });
+
+    console.log("⏰ Cron job started");
   try {
 
     await sequelize.authenticate();
