@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import cron from "node-cron";
 import cors from "cors";
 import questionRoutes from "./routes/question.route.js";
-
+import tokenRoute from "./routes/token.route.js"
 
 import sequelize from "./lib/db.js";
 
@@ -29,6 +29,11 @@ app.use(
   "/api/questions",
   questionRoutes
 );
+app.use(
+  "/api/token",
+  tokenRoute
+);
+
 
 /*
 Health Check
