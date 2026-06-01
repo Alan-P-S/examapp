@@ -4,7 +4,7 @@ import cron from "node-cron";
 import cors from "cors";
 import questionRoutes from "./routes/question.route.js";
 import tokenRoute from "./routes/token.route.js"
-
+import studyRoutes from "./routes/study.route.js"
 import sequelize from "./lib/db.js";
 
 
@@ -28,6 +28,10 @@ Routes
 app.use(
   "/api/questions",
   questionRoutes
+);
+app.use(
+  "/api/study",
+  studyRoutes
 );
 app.use(
   "/api/token",
