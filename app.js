@@ -6,7 +6,7 @@ import questionRoutes from "./routes/question.route.js";
 import tokenRoute from "./routes/token.route.js"
 import studyRoutes from "./routes/study.route.js"
 import sequelize from "./lib/db.js";
-
+import quizRoutes from "./routes/quiz.router.js"
 
 
 
@@ -37,6 +37,8 @@ app.use(
   "/api/token",
   tokenRoute
 );
+
+app.use("/api/quizzes", quizRoutes);
 
 
 /*
