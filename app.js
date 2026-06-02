@@ -5,8 +5,9 @@ import cors from "cors";
 import questionRoutes from "./routes/question.route.js";
 import tokenRoute from "./routes/token.route.js"
 import studyRoutes from "./routes/study.route.js"
-import sequelize from "./lib/db.js";
+import sequelize, { connectDB, syncDatabase } from "./lib/db.js";
 import quizRoutes from "./routes/quiz.router.js"
+import { associate } from "./lib/relation.js";
 
 
 
@@ -76,16 +77,13 @@ const startServer = async () => {
     console.log("⏰ Cron job started");
   try {
 
-    await sequelize.authenticate();
-
+    await connectDB();
+    syncDatabase();
+    associate();
     console.log(
       "✅ MySQL Connection Successful"
     );
-
-    await sequelize.sync({
-      alter: true,
-    });
-
+    
     console.log(
       "✅ Database Synced"
     );
